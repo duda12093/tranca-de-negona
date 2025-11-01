@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Trança de Negona - Agendamento Online</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header id="area-cabecalho">
+        <div id="area-logo">
+            <h1>Trança<span style="color:#ffb6c1;">DeNegona</span></h1>
+        </div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#agendamento">Agendar</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main id="principal">
+        <!-- Seção inicial -->
+        <section id="inicio" class="area-central">
+            <h2>Beleza, estilo e identidade em cada trança ✨</h2>
+            <p>Agende seu horário de forma rápida e prática. Escolha o estilo que combina com você e venha realçar sua beleza natural com a gente!</p>
+            <img src="https://cdn.pixabay.com/photo/2020/07/01/12/58/braids-5359135_1280.jpg" alt="Modelo com tranças" class="imagem-banner">
+        </section>
+
+        <!-- Seção de serviços com imagens de modelos -->
+        <section id="servicos" class="area-central">
+            <h2>💖 Nossos Serviços</h2>
+            <div class="servicos-imagens">
+                <div class="servico-item">
+                    <img src="https://cdn.pixabay.com/photo/2020/07/01/12/58/braids-5359135_640.jpg" alt="Box Braids" />
+                    <p>Tranças box braids</p>
+                </div>
+                <div class="servico-item">
+                    <img src="https://cdn.pixabay.com/photo/2016/11/22/22/12/woman-1853935_640.jpg" alt="Nagô" />
+                    <p>Tranças nagô</p>
+                </div>
+                <div class="servico-item">
+                    <img src="https://cdn.pixabay.com/photo/2018/08/26/09/45/afro-3631924_640.jpg" alt="Twist e Marley" />
+                    <p>Twist e Marley</p>
+                </div>
+                <div class="servico-item">
+                    <img src="https://cdn.pixabay.com/photo/2017/08/06/23/05/people-2590566_640.jpg" alt="Manutenção de tranças" />
+                    <p>Manutenção de tranças</p>
+                </div>
+                <div class="servico-item">
+                    <img src="https://cdn.pixabay.com/photo/2017/10/08/09/08/girl-2837842_640.jpg" alt="Tranças infantis" />
+                    <p>Tranças infantis</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulário de agendamento -->
+        <section id="agendamento" class="area-central">
+            <h2>🗓️ Agende seu horário</h2>
+            <form id="formAgendamento" class="form-agendamento">
+                <label>Nome completo:</label>
+                <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+                <label>WhatsApp:</label>
+                <input type="tel" id="telefone" placeholder="(xx) xxxxx-xxxx" required>
+
+                <label>Tipo de trança:</label>
+                <select id="servico" required>
+                    <option value="">Selecione...</option>
+                    <option>Box braids</option>
+                    <option>Nagô</option>
+                    <option>Twist</option>
+                    <option>Marley</option>
+                    <option>Infantil</option>
+                </select>
+
+                <label>Data desejada:</label>
+                <input type="date" id="data" required>
+
+                <button type="submit">Confirmar Agendamento</button>
+            </form>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="area-central">
+            <h2>📞 Contato</h2>
+            <p>📍 Atendimento na <strong>Urbis 3 - Santo Antônio de Jesus</strong></p>
+            <p>💬 WhatsApp: <a href="https://wa.me/5571988668881" target="_blank"> (71) 98866-8881</a></p>
+            <p>📸 Instagram: <a href="https://instagram.com/trancadenegona" target="_blank">@trancadenegona</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Trança de Negona | Desenvolvido com 💗 por você</p>
+    </footer>
+
+    <script>
+        document.getElementById("formAgendamento").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Dados do formulário
+            const nome = document.getElementById("nome").value;
+            const telefone = document.getElementById("telefone").value;
+            const servico = document.getElementById("servico").value;
+            const data = document.getElementById("data").value;
+
+            // Número do WhatsApp (sem espaços, com DDI +55)
+            const numeroWhatsApp = "5571988668881";
+
+            // Mensagem personalizada
+            const mensagem = `✨ Novo agendamento ✨
+*Nome:* ${nome}
+*WhatsApp:* ${telefone}
+*Serviço:* ${servico}
+*Data desejada:* ${data}
+
+Quero agendar esse horário!`;
+
+            // Cria o link do WhatsApp
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+
+            // Abre o WhatsApp
+            window.open(url, "_blank");
+        });
+    </script>
+</body>
+</html>
